@@ -43,17 +43,20 @@ CERT_HOSTS="192.168.1.11 localhost 127.0.0.1"
 [ -n "$TAILSCALE_IP" ] && CERT_HOSTS="$CERT_HOSTS $TAILSCALE_IP"
 [ -n "$TAILSCALE_HOSTNAME" ] && CERT_HOSTS="$CERT_HOSTS $TAILSCALE_HOSTNAME"
 
-echo "Generating cert for: $CERT_HOSTS"
-cd nginx/certs
-# shellcheck disable=SC2086
-mkcert $CERT_HOSTS
-# mkcert names output as first-host+...+last-host.pem
-GENERATED_CERT=$(ls -1 *.pem 2>/dev/null | grep -v key | head -1)
-GENERATED_KEY=$(ls -1 *-key.pem 2>/dev/null | head -1)
-mv "$GENERATED_CERT" openclaw.crt
-mv "$GENERATED_KEY" openclaw.key
-chmod 600 openclaw.key
-cd "$PROJECT_DIR"
+if [ -f nginx/certs/openclaw.crt ]; then
+  echo "TLS cert already exists — skipping generation."
+else
+  echo "Generating cert for: $CERT_HOSTS"
+  cd nginx/certs
+  # shellcheck disable=SC2086
+  mkcert $CERT_HOSTS
+  GENERATED_CERT=$(ls -1 *.pem 2>/dev/null | grep -v key | head -1)
+  GENERATED_KEY=$(ls -1 *-key.pem 2>/dev/null | head -1)
+  mv "$GENERATED_CERT" openclaw.crt
+  mv "$GENERATED_KEY" openclaw.key
+  chmod 600 openclaw.key
+  cd "$PROJECT_DIR"
+fi
 
 # --- htpasswd ---
 echo ""
@@ -62,17 +65,25 @@ if ! command -v htpasswd &>/dev/null; then
   sudo apt-get install -y apache2-utils
 fi
 
-echo ""
-echo ">>> Set password for OpenClaw web UI (https://192.168.1.11:4433):"
-read -rp "Username: " OPENCLAW_USER
-htpasswd -cB nginx/.htpasswd "$OPENCLAW_USER"
-chmod 600 nginx/.htpasswd
+if [ ! -f nginx/.htpasswd ]; then
+  echo ""
+  echo ">>> Set password for OpenClaw web UI (https://192.168.1.11:4433):"
+  read -rp "Username: " OPENCLAW_USER
+  htpasswd -cB nginx/.htpasswd "$OPENCLAW_USER"
+  chmod 600 nginx/.htpasswd
+else
+  echo "OpenClaw .htpasswd already exists — skipping."
+fi
 
-echo ""
-echo ">>> Set password for Ollama API (https://192.168.1.11:4434):"
-read -rp "Username: " OLLAMA_USER
-htpasswd -cB nginx/.htpasswd.ollama "$OLLAMA_USER"
-chmod 600 nginx/.htpasswd.ollama
+if [ ! -f nginx/.htpasswd.ollama ]; then
+  echo ""
+  echo ">>> Set password for Ollama API (https://192.168.1.11:4434):"
+  read -rp "Username: " OLLAMA_USER
+  htpasswd -cB nginx/.htpasswd.ollama "$OLLAMA_USER"
+  chmod 600 nginx/.htpasswd.ollama
+else
+  echo "Ollama .htpasswd.ollama already exists — skipping."
+fi
 
 # --- .env ---
 echo ""
