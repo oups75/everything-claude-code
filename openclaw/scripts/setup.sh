@@ -103,7 +103,7 @@ chmod 700 data/openclaw/credentials
 # --- Ollama binding ---
 echo ""
 echo "[6/7] Ensuring Ollama listens on all interfaces for Docker access..."
-if grep -q "OLLAMA_HOST" /etc/systemd/system/ollama.service 2>/dev/null; then
+if [ -f /etc/systemd/system/ollama.service.d/override.conf ] && grep -q "OLLAMA_HOST" /etc/systemd/system/ollama.service.d/override.conf 2>/dev/null; then
   echo "Ollama OLLAMA_HOST already set."
 else
   sudo mkdir -p /etc/systemd/system/ollama.service.d
