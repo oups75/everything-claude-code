@@ -1,0 +1,37 @@
+{
+  "models": {
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://host-gateway:11434",
+        "apiKey": "ollama-local"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ollama/llama3.3",
+        "fallbacks": ["anthropic/claude-sonnet-4-6"]
+      }
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "pairing",
+      "groupPolicy": "disabled"
+    },
+    "discord": {
+      "enabled": true,
+      "token": {
+        "source": "env",
+        "provider": "default",
+        "id": "DISCORD_BOT_TOKEN"
+      },
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "allowBots": false,
+      "historyLimit": 20,
+      "dmHistoryLimit": 50
+    }
+  }
+}
