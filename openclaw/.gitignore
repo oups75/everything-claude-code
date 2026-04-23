@@ -2,4 +2,5 @@
 nginx/.htpasswd
 nginx/.htpasswd.ollama
 nginx/certs/
-data/
+data/openclaw/credentials/
+data/openclaw/whatsapp-session/
