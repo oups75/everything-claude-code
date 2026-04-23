@@ -7,6 +7,6 @@ cd "$PROJECT_DIR"
 
 echo "=== Updating OpenClaw ==="
 sudo docker compose pull openclaw-gateway
-sudo docker compose up -d --no-deps openclaw-gateway
+sudo docker compose up --detach --no-deps openclaw-gateway
 sudo docker compose ps openclaw-gateway
 echo "Update complete."

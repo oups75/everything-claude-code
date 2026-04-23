@@ -150,7 +150,7 @@ sudo docker pull ghcr.io/openclaw/openclaw:latest
 
 echo ""
 echo "=== Starting services ==="
-sudo docker compose up -d
+sudo docker compose up --detach
 
 echo ""
 echo "=== Setup complete! ==="
