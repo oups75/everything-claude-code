@@ -3,7 +3,8 @@
     "providers": {
       "ollama": {
         "baseUrl": "http://host-gateway:11434",
-        "apiKey": "ollama-local"
+        "apiKey": "ollama-local",
+        "models": []
       }
     }
   },
