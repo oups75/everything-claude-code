@@ -135,14 +135,22 @@ fi
 sudo ufw deny in to any port 11434 proto tcp comment "Block direct Ollama"
 sudo ufw --force enable
 
+# --- Docker group ---
+echo ""
+echo "=== Ensuring docker group access ==="
+if ! groups "$USER" | grep -q docker; then
+  sudo usermod -aG docker "$USER"
+  echo "Added $USER to docker group (takes effect on next login — using sudo docker for this session)"
+fi
+
 # --- Pull image and start ---
 echo ""
 echo "=== Pulling OpenClaw image ==="
-docker pull ghcr.io/openclaw/openclaw:latest
+sudo docker pull ghcr.io/openclaw/openclaw:latest
 
 echo ""
 echo "=== Starting services ==="
-docker compose up -d
+sudo docker compose up -d
 
 echo ""
 echo "=== Setup complete! ==="

@@ -6,7 +6,7 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
 
 echo "=== Updating OpenClaw ==="
-docker compose pull openclaw-gateway
-docker compose up -d --no-deps openclaw-gateway
-docker compose ps openclaw-gateway
+sudo docker compose pull openclaw-gateway
+sudo docker compose up -d --no-deps openclaw-gateway
+sudo docker compose ps openclaw-gateway
 echo "Update complete."
