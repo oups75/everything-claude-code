@@ -10,8 +10,8 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "ollama/llama3.3",
-        "fallbacks": ["anthropic/claude-sonnet-4-6"]
+        "primary": "ollama/llama4:latest",
+        "fallbacks": ["ollama/llama3:latest", "anthropic/claude-sonnet-4-6"]
       }
     }
   },
