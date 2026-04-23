@@ -1,0 +1,5 @@
+.env
+nginx/.htpasswd
+nginx/.htpasswd.ollama
+nginx/certs/
+data/
