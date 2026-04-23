@@ -119,6 +119,10 @@ fi
 # --- ufw ---
 echo ""
 echo "[7/7] Configuring firewall rules..."
+if ! command -v ufw &>/dev/null; then
+  echo "Installing ufw..."
+  sudo apt-get install -y ufw
+fi
 sudo ufw allow in on enp2s0 to any port 4433 proto tcp comment "OpenClaw HTTPS LAN"
 sudo ufw allow in on enp2s0 to any port 4434 proto tcp comment "Ollama HTTPS LAN"
 sudo ufw allow in on enp2s0 to any port 80 proto tcp comment "OpenClaw HTTP redirect LAN"
