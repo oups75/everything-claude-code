@@ -14,7 +14,7 @@ services:
     expose:
       - "18789"
       - "18790"
-    command: gateway --bind lan --port 18789
+    command: ["node", "dist/index.js", "gateway", "--bind", "lan", "--port", "18789"]
     security_opt:
       - no-new-privileges:true
     extra_hosts:
