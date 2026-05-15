@@ -5,9 +5,10 @@ Workflow Judge template is **not** here — it lives in
 `agile-judge/SKILL.md` because the judge is its own skill.
 
 Templates 1–6 are always available. Template 7 (Codex Critical
-Reviewer) is applied only when the optional Codex CLI review is
-enabled — see "Optional: Codex critical review" in
-`agile-review/SKILL.md`.
+Reviewer) is applied by `/agile-cycle` Phase 5 — the mandatory
+once-per-cycle Codex critical review — and by the standalone
+`/codex-critical-review` skill. See "Codex critical review
+(mandatory once)" in `agile-cycle/SKILL.md`.
 
 Use a template by quoting its body into the subagent prompt or
 Skill-tool invocation. Keep the wording — these are tuned for

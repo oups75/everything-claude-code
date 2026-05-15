@@ -50,9 +50,18 @@ belong to `/spec` and `/plan`. Shipping belongs to `/release`.
 2. **Phase 1 — `/agile-impl`.** Smallest working change.
 3. **Phase 2 — `/agile-review`.** Routes to Qt and/or QML reviewers.
 4. **Phase 3 — `/agile-qa`.** Verify actual behavior.
-5. **Phase 4 — `/agile-judge`.** Score and decide.
-6. **Phase 5 — loop or emit.** If retry and budget allow, loop to
-   Phase 1. Otherwise emit the final `## Agile Cycle Result`.
+5. **Phase 4 — `/agile-judge` (score).** Score every applicable
+   dimension. Produce an interim verdict.
+6. **Phase 5 — `/codex-critical-review` (mandatory once).** Runs
+   only if **all** of: (a) the cycle has not yet run Codex this
+   cycle, (b) Phase 2 review found no critical issue,
+   (c) Phase 3 QA passed. Otherwise skipped. See "Codex critical
+   review (mandatory once)" below.
+7. **Phase 6 — `/agile-judge` (decide).** Combine the scorecard
+   with the Codex verdict (if any) to emit a final decision.
+8. **Phase 7 — loop or emit.** If retry and budget allow, loop to
+   Phase 1 with focused feedback. Otherwise emit the final
+   `## Agile Cycle Result`.
 
 Full mechanics: `docs/workflow.md`.
 
@@ -111,8 +120,37 @@ aborts the cycle and emits `STOPPED BY HARD CONDITION`:
 | QML declarative quality < 7 | retry `/agile-impl` |
 | Documentation < 7 for changed public APIs | retry `/agile-impl` |
 | Overall mean < 7 | one improvement iteration |
+| Codex verdict `NEEDS FIX` | retry `/agile-impl` with Codex findings (no Codex re-run on the retry) |
+| Codex verdict `NEEDS HUMAN REVIEW` | emit `NEEDS MANUAL REVIEW`; summarize Agile + QA + Codex findings |
+| Codex `UNAVAILABLE` | continue normally; do **not** penalize total score |
 | `max_iterations` reached | `MAX ITERATIONS REACHED` |
 | Reviewer conflict on mixed change | `STOPPED BY HARD CONDITION` |
+
+## Codex critical review (mandatory once)
+
+Codex CLI runs as an independent adversarial reviewer **once per
+cycle**, on the first iteration that passes `/agile-review` and
+`/agile-qa`. It does **not** re-run on retry iterations (KISS:
+one high-quality adversarial review beats recursive review loops,
+which cause token waste, duplicated findings, review fatigue, and
+diminishing returns).
+
+| Trigger condition | Action |
+|---|---|
+| First iteration where review + QA pass, Codex not yet run this cycle | invoke `/codex-critical-review` on the current diff |
+| Review or QA failed (interim verdict = retry) | skip Codex; retry impl |
+| Codex already ran this cycle (prior iteration) | skip Codex; use existing verdict if cached, else proceed without |
+| User explicitly says "re-run Codex" on a later iteration | run again (escape hatch) |
+
+Codex is **read-only** (`codex review` defaults to
+`--sandbox read-only`). It does not modify files, commit, or
+expand scope. If `codex` is not on `PATH`, auth fails, or the run
+times out, treat as `UNAVAILABLE` and continue — do not block the
+cycle on a tooling problem.
+
+Codex's role is **external adversarial validation**, not
+implementation orchestration, not workflow control, not recursive
+autonomous review.
 
 Retry budget: each failure category may trigger at most
 `max_retry_per_failure_category` retries. Cumulative retries cannot

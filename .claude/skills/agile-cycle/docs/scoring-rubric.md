@@ -33,10 +33,14 @@ masks a failing dimension.
 |---|---|---|---|
 | 12 | codex_external_review_confidence | Codex CLI critical review ran, returned `PASS` (or `NEEDS FIX` with high-confidence findings), and is ≥ 8 confident in its verdict. | Codex returned low confidence, conflicting signals, or `NEEDS HUMAN REVIEW`. |
 
-Dimension 12 applies **only** when the optional Codex CLI review
-is enabled (see "Optional: Codex critical review" in
-`agile-review/SKILL.md`). When Codex is disabled or unavailable,
-mark `n/a` and do **not** penalize the total score.
+Dimension 12 is contributed by `/agile-cycle` Phase 5 — the
+mandatory once-per-cycle Codex critical review (see "Codex
+critical review (mandatory once)" in `agile-cycle/SKILL.md`).
+Codex runs at most once per cycle, on the first iteration that
+passes review and QA. On retry iterations, Dimension 12 keeps its
+value from the Codex run; if Codex never ran (e.g., `UNAVAILABLE`,
+or no iteration reached the trigger condition), mark `n/a` and do
+**not** penalize the total score.
 
 ## Thresholds
 
