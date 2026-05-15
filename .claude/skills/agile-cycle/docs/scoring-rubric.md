@@ -27,6 +27,17 @@ masks a failing dimension.
 | 10 | QML declarative quality | Declarative bindings, minimal imperative JS, model/view separation. | Large `Connections` / `onClicked` blocks doing business logic. |
 | 11 | documentation quality | qdoc/JS-doc for changed public APIs; ownership/threading/invariants noted. | Public API changed without doc updates. |
 
+### Optional (1)
+
+| # | Dimension | What 8–10 looks like | What ≤ 6 looks like |
+|---|---|---|---|
+| 12 | codex_external_review_confidence | Codex CLI critical review ran, returned `PASS` (or `NEEDS FIX` with high-confidence findings), and is ≥ 8 confident in its verdict. | Codex returned low confidence, conflicting signals, or `NEEDS HUMAN REVIEW`. |
+
+Dimension 12 applies **only** when the optional Codex CLI review
+is enabled (see "Optional: Codex critical review" in
+`agile-review/SKILL.md`). When Codex is disabled or unavailable,
+mark `n/a` and do **not** penalize the total score.
+
 ## Thresholds
 
 Configured in `agile-cycle/SKILL.md`. Defaults:

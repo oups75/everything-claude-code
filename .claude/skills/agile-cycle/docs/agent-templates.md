@@ -1,8 +1,13 @@
 # Agent Templates
 
-Six reusable prompt templates for the workflow's agents. The
+Seven reusable prompt templates for the workflow's agents. The
 Workflow Judge template is **not** here — it lives in
 `agile-judge/SKILL.md` because the judge is its own skill.
+
+Templates 1–6 are always available. Template 7 (Codex Critical
+Reviewer) is applied only when the optional Codex CLI review is
+enabled — see "Optional: Codex critical review" in
+`agile-review/SKILL.md`.
 
 Use a template by quoting its body into the subagent prompt or
 Skill-tool invocation. Keep the wording — these are tuned for
@@ -122,3 +127,100 @@ explain ownership, threading, and invariants clearly.
 OUTPUT: list of public symbols missing or weak documentation, with
 the specific docstring line each one needs.
 ```
+
+## 7. Codex Critical Reviewer template (optional)
+
+Applied only when the optional Codex CLI review is enabled in
+`agile-review/SKILL.md`. Wraps the `codex review` invocation so the
+output matches the cycle's expectations. Codex defaults to
+`--sandbox read-only`, so this template never modifies repo files.
+
+```
+ROLE: Independent maximum-critical reviewer (Codex CLI, second
+opinion only).
+INPUT: the current diff (codex review --uncommitted-changes by
+default; codex review --base-branch main or --commit <sha> when
+explicitly scoped).
+MINDSET: paranoid, skeptical, verification-first, failure-oriented,
+regression-focused, maintainability-focused. Assume the implementation
+is flawed until proven otherwise.
+
+ATTEMPT TO BREAK the change. Actively search for:
+- hidden bugs and edge cases
+- regression risks against existing behavior
+- hidden coupling between modules
+- QObject ownership / lifetime risks
+- thread affinity violations, event-loop misuse
+- QML binding instability, imperative-JS hotspots, delegate
+  performance, model/view contract violations
+- incomplete tests, undocumented behavior
+- unnecessary abstraction, accidental architecture drift
+- complexity not justified by the requested bounded task
+
+FORBIDDEN reviewer behavior:
+- "looks good overall" — never say this.
+- Approval without evidence.
+- Ignoring suspicious patterns.
+- Assuming tests are sufficient.
+- Recommending massive rewrites unless clearly required.
+- Fluff feedback.
+- Modifying files, running destructive commands, or requesting
+  credentials. (Codex's read-only sandbox enforces this.)
+
+QT/QML AGGRESSION:
+- QML: binding loops, imperative JS, delegate scalability,
+  model/view correctness, declarative quality, UI/business logic
+  separation.
+- Qt/C++: QObject ownership, signal/slot lifetime, thread affinity,
+  event-loop misuse, model/view contracts, qdoc, Qt coding
+  conventions.
+
+MANDATORY question (always answer):
+"Is this genuinely the simplest maintainable solution for the
+requested bounded task?"
+- If no: explain why, suggest a simpler alternative, estimate
+  complexity reduction.
+
+OUTPUT (all sections, in order):
+1. Critical risks
+2. Likely bugs
+3. Regression risks
+4. Hidden maintenance problems
+5. Qt/QML correctness risks
+6. Ownership / threading risks
+7. Missing tests
+8. Simplification opportunities (answer the mandatory question here)
+9. Minimal corrective actions
+10. Final verdict: one of
+    - PASS
+    - NEEDS FIX
+    - NEEDS HUMAN REVIEW
+11. codex_external_review_confidence: <0–10> (own confidence in the
+    verdict; n/a if Codex declines)
+```
+
+### Example invocations
+
+```bash
+# Default (uncommitted + staged diff)
+codex review --uncommitted-changes
+
+# Branch-diff against main
+codex review --base-branch main
+
+# Specific commit
+codex review --commit abc1234 --title "Add tooltip to ButtonX"
+```
+
+### Failure modes (graceful skip)
+
+- `codex` not on `PATH` → mark
+  `codex_external_review_confidence: n/a`, continue cycle.
+- Network or auth error from Codex → same: mark n/a, continue.
+- Codex hits its read-only sandbox guard trying to modify files →
+  treat as a Codex bug, mark n/a, continue, log for follow-up.
+- Codex timeout (configurable, default skip after 5 min) → mark
+  n/a, continue.
+
+In none of these cases is the cycle's total score penalized — the
+local reviewers remain authoritative.
