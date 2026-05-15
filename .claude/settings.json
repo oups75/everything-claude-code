@@ -1,0 +1,147 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/soloway/.claude/plugins/cache/claude-plugins-official/superpowers/5.0.7/skills/subagent-driven-development/**)",
+      "Bash(git commit -m ' *)",
+      "Bash(git commit *)",
+      "Bash(python3 -m json.tool /media/soloway/workspace/Devel/Tools/ai/openclaw/data/openclaw/config/openclaw.json)",
+      "Bash(docker run *)",
+      "Bash(sudo docker *)",
+      "Read(//var/run/**)",
+      "Bash(nginx -t -c /media/soloway/workspace/Devel/Tools/ai/openclaw/nginx/nginx.conf)",
+      "Bash(docker compose *)",
+      "Bash(docker-compose config *)",
+      "Bash(python3)",
+      "Bash(chmod +x /media/soloway/workspace/Devel/Tools/ai/openclaw/scripts/setup.sh)",
+      "Bash(shellcheck /media/soloway/workspace/Devel/Tools/ai/openclaw/scripts/setup.sh)",
+      "Bash(git ls-tree *)",
+      "Bash(chmod +x openclaw/scripts/update.sh)",
+      "Bash(openclaw mcp *)",
+      "Bash(claude mcp *)",
+      "Bash(timeout 5 /home/soloway/.local/bin/openclaw mcp serve --token 782b5c91982dd873da52aa4f0b753c2e3da1ef98a2f1d24e6f703eace9ca97b8 --url ws://127.0.0.1:18789)",
+      "Bash(curl -s http://localhost:11434/api/tags)",
+      "Bash(curl -s --connect-timeout 3 http://localhost:11434/)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(m['name']\\) for m in d.get\\('models',[]\\)]\")",
+      "Bash(ollama list *)",
+      "Bash(ollama pull *)",
+      "Bash(echo \"Pull started in background \\(PID $!\\)\")",
+      "Bash(jobs)",
+      "Bash(wait 197832)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(ollama rm *)",
+      "Bash(rm -rf /media/soloway/workspace/Devel/Tools/ai/models/.ollama/blobs/*partial*)",
+      "Bash(sudo rm *)",
+      "Bash(curl -s http://172.17.0.1:11434/)",
+      "Bash(awk 'NR>1 {printf \"%d.%d.%d.%d\\\\n\", \"0x\"substr\\($3,7,2\\),\"0x\"substr\\($3,5,2\\),\"0x\"substr\\($3,3,2\\),\"0x\"substr\\($3,1,2\\)}')",
+      "Bash(python3 -c ' *)",
+      "Bash(sudo -n ss -tlnp)",
+      "Bash(systemctl show *)",
+      "Bash(ufw status *)",
+      "Bash(curl -s --connect-timeout 3 http://172.18.0.1:11434/)",
+      "Bash(curl -s --connect-timeout 3 http://172.17.0.1:11434/)",
+      "Bash(docker system *)",
+      "Bash(docker-compose stop *)",
+      "Bash(docker rm *)",
+      "Bash(docker rmi *)",
+      "Bash(qml-complete *)",
+      "Bash(/home/soloway/.local/bin/qml-complete *)",
+      "Bash(systemctl --user status litellm-proxy*)",
+      "Bash(systemctl --user restart litellm-proxy*)",
+      "Bash(curl -s http://127.0.0.1:4000/*)",
+      "Bash(curl -s http://localhost:11434/*)"
+    ],
+    "defaultMode": "plan"
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "bash /home/soloway/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "github@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "figma@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "tdd-guard@tdd-guard": true,
+    "context7@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "learning-output-style@claude-plugins-official": true,
+    "qt-development-skills@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
+    "plugin-dev@claude-plugins-official": true,
+    "playground@claude-plugins-official": true,
+    "remember@claude-plugins-official": true,
+    "gitlab@claude-plugins-official": true,
+    "huggingface-skills@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "caveman@caveman": true
+  },
+  "extraKnownMarketplaces": {
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills"
+      }
+    },
+    "tdd-guard": {
+      "source": {
+        "source": "github",
+        "repo": "nizos/tdd-guard"
+      }
+    },
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    }
+  },
+  "effortLevel": "xhigh",
+  "autoUpdatesChannel": "stable",
+  "minimumVersion": "2.1.131",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "editorMode": "normal",
+  "verbose": true,
+  "preferredNotifChannel": "auto",
+  "inputNeededNotifEnabled": false,
+  "agentPushNotifEnabled": false,
+  "voiceEnabled": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/usr/bin/node\" \"/home/soloway/.claude/hooks/caveman-activate.js\"",
+            "timeout": 5,
+            "statusMessage": "Loading caveman mode..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/usr/bin/node\" \"/home/soloway/.claude/hooks/caveman-mode-tracker.js\"",
+            "timeout": 5,
+            "statusMessage": "Tracking caveman mode..."
+          }
+        ]
+      }
+    ]
+  }
+}
